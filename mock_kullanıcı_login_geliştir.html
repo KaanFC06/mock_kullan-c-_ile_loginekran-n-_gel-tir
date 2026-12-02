@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mock Login Uygulaması</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f4f4f9; margin: 0; }
+    .kutu { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 320px; }
+    input { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    button { width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+    button:hover { background-color: #0056b3; }
+    .cikis-btn { background-color: #dc3545; }
+    .cikis-btn:hover { background-color: #a71d2a; }
+    .hata { color: red; font-size: 14px; display: none; margin-top: 10px; }
+    /* Ana sayfa başlangıçta gizli */
+    #ana-sayfa { display: none; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. EKRAN: LOGIN EKRANI -->
+  <div id="login-ekrani" class="kutu">
+    <h2>Giriş Yap</h2>
+    <input type="email" id="email" placeholder="E-posta (admin@test.com)">
+    <input type="password" id="sifre" placeholder="Şifre (12345)">
+    <button onclick="girisYap()">Giriş Yap</button>
+    <p id="hata-mesaji" class="hata">Hatalı e-posta veya şifre!</p>
+  </div>
+
+  <!-- 2. EKRAN: GİRİŞ SONRASI ANA SAYFA -->
+  <div id="ana-sayfa" class="kutu">
+    <h2 id="hosgeldin-mesaji">Hoş geldiniz!</h2>
+    <p>Başarıyla giriş yaptınız. Burası uygulamanın ana sayfasıdır.</p>
+    <button class="cikis-btn" onclick="cikisYap()">Çıkış Yap</button>
+  </div>
+
+</body>
+</html>
+<script>
+    // 1. Mock (Sahte) Kullanıcı Tanımı
+    const mockKullanici = {
+      email: "admin@test.com",
+      sifre: "12345",
+      adSoyad: "kaan karabulut"
+    };
+
+    // 2. Giriş İşlemi
+    function girisYap() {
+      const girilenEmail = document.getElementById("email").value;
+      const girilenSifre = document.getElementById("sifre").value;
+      const hataMesaji = document.getElementById("hata-mesaji");
+
+      // Doğrulama Kontrolü
+      if (girilenEmail === mockKullanici.email && girilenSifre === mockKullanici.sifre) {
+        // Hata mesajı açıksa gizle
+        hataMesaji.style.display = "none";
+        
+        // Ana sayfadaki ismi kişiselleştir
+        document.getElementById("hosgeldin-mesaji").innerText = "Hoş geldin, " + mockKullanici.adSoyad + "!";
+        
+        // Ekranları değiştir
+        document.getElementById("login-ekrani").style.display = "none";
+        document.getElementById("ana-sayfa").style.display = "block";
+      } else {
+        // Hatalı girişte uyarı göster
+        hataMesaji.style.display = "block"; 
+      }
+    }
+
+    // 3. Çıkış İşlemi
+    function cikisYap() {
+      // Inputları temizle
+      document.getElementById("email").value = "";
+      document.getElementById("sifre").value = "";
+      
+      // Tekrar Login ekranına dön
+      document.getElementById("ana-sayfa").style.display = "none";
+      document.getElementById("login-ekrani").style.display = "block";
+    }
+  </script>
